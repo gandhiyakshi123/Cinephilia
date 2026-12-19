@@ -23,3 +23,82 @@ body {
     font-family: 'Joan', serif;
     background-color:indianred;
 }
+
+/* Responsive pass: fluid layout on small screens; layout only, no behaviour change. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+.container,
+.container-fluid {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.navbar-nav {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 767.98px) {
+  /* Wide tables scroll within the page instead of widening it. */
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .navbar-brand {
+    max-width: calc(100% - 4.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  /* Footer text wraps instead of overflowing (layout CSS sets nowrap). */
+  .footer {
+    white-space: normal !important;
+    line-height: 1.5 !important;
+    height: auto;
+    padding: 0.75rem 0;
+  }
+
+  body {
+    margin-bottom: 140px;
+  }
+
+  .navbar-nav .nav-link,
+  .btn,
+  button {
+    min-height: 44px;
+  }
+
+  .navbar-nav .nav-link {
+    display: flex;
+    align-items: center;
+  }
+}
